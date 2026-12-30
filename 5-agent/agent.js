@@ -38,7 +38,7 @@ rl.prompt();
 for await (const line of rl) {
   const input = line.trim();
   if (input === "") {
-    rl.prompt();
+    if (!rl.closed) rl.prompt();
     continue;
   }
   if (input.toLowerCase() === "exit" || input.toLowerCase() === "quit") {
@@ -48,7 +48,7 @@ for await (const line of rl) {
   messages.push({ role: "user", content: input });
   const answer = await runAgent(messages, tools);
   console.log("\nAgent: " + answer);
-  rl.prompt();
+  if (!rl.closed) rl.prompt();
 }
 
 rl.close();
